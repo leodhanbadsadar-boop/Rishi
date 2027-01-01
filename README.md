@@ -1,43 +1,28 @@
-# Dhanbad Labour Department — Inspection Management Prototype
+# Dhanbad Labour Department — Android PWA
 
-A single-page, browser-based inspection management prototype for local testing.
+Installable, single-device labour inspection app. No build tools or package installation required.
 
-## Files
+## Publish on GitHub Pages
+1. Create a public or private GitHub repository.
+2. Upload every item in this folder to the repository root. Keep `index.html`, `manifest.json`, and `service-worker.js` at the root.
+3. Go to **Settings → Pages → Deploy from a branch**. Select `main` and `/(root)`, then Save.
+4. Open the published HTTPS URL in Chrome on your Android phone.
 
-- `index.html` — complete application. It is self-contained; no build step or package installation is required.
-- `README.md` — project and deployment instructions.
-- `.gitignore` — ignores common local development files.
+## Install on Android
+1. Open the GitHub Pages URL in Chrome.
+2. Tap the three-dot menu and choose **Install app** (or **Add to Home screen**).
+3. Confirm. Launch the app using the new home-screen icon.
+4. Open it once while online so the service worker can cache the app shell.
 
-## Run locally
+## Local data and backup
+- Inspection data is stored in IndexedDB in the installed app's browser storage on this Android device.
+- The service worker caches the app shell for offline opening after the first successful online load.
+- App data is not synced to GitHub or another phone. Do not clear Chrome/site storage or uninstall the app before exporting a backup.
+- Use the app's JSON backup/export feature regularly and keep the backup in a secure location (for example, a protected folder in Drive). Test restore with dummy data first.
+- Browser storage can be cleared by Android/Chrome or reclaimed under storage pressure; this is not a substitute for backup.
 
-1. Download or clone this repository.
-2. Open `index.html` in a current version of Chrome or Microsoft Edge.
-3. Use sample/non-sensitive data while testing.
+## Validation status
+JavaScript syntax validation is required before operational use; full Android end-to-end testing has not been completed. Test installation, offline launch, save/resume, print, export, and restore using dummy data.
 
-## Publish with GitHub Pages
-
-1. Create a new repository on GitHub.
-2. Upload **all files in this folder**, keeping `index.html` at the repository root.
-3. Open the repository's **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then save.
-6. Wait for GitHub Pages to publish and open the URL shown on the Pages settings screen.
-
-## Data and privacy
-
-- Application records are stored in the browser's IndexedDB on the device/browser where the app is used.
-- GitHub Pages only hosts the static app; it does not provide database sync or central storage.
-- Data is not automatically shared between devices or browsers.
-- Export JSON backups regularly using the app's backup feature. Keep backups in a secure location.
-- Do not enter Aadhaar numbers, bank account details, passwords, or other unnecessary sensitive personal data.
-
-## Important limitations
-
-- This is a prototype, not an officially approved department system.
-- There is no server-side database, user authentication, role-based access, cloud sync, or multi-user collaboration.
-- JavaScript syntax was checked, but full browser end-to-end testing has not been completed. Test save, resume, print, export, and restore workflows with dummy data before operational use.
-- Verify applicable legal provisions and department procedures independently before issuing notices or taking enforcement action.
-
-## Technology
-
-Single-file HTML, CSS, and JavaScript. No build command or external package installation is required.
+## Privacy and operational caution
+This is a local-first prototype, not an officially approved department system. Avoid Aadhaar, bank details, passwords, and unnecessary sensitive worker data. Verify legal provisions and department procedures independently before issuing notices or taking enforcement action.
